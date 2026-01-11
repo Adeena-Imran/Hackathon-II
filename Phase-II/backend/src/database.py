@@ -1,0 +1,20 @@
+import os
+from sqlmodel import create_engine, Session, SQLModel
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("NEON_DATABASE_URL")
+
+if not DATABASE_URL:
+    raise ValueError("NEON_DATABASE_URL is not set in environment variables")
+
+# Neon uses pooled connections; adjust as needed for serverless
+engine = create_engine(DATABASE_URL, echo=True)
+
+def init_db():
+    SQLModel.metadata.create_all(engine)
+
+def get_session():
+    with Session(engine) as session:
+        yield session
