@@ -3,8 +3,6 @@ from sqlmodel import SQLModel, Field, Relationship
 import uuid
 from datetime import datetime
 
-from src.models.task import Task
-
 class User(SQLModel, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     full_name: Optional[str] = None
@@ -13,4 +11,4 @@ class User(SQLModel, table=True):
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
     # Relationship to tasks (to be defined in T014)
-    tasks: List["Task"] = Relationship(back_populates="owner")
+    tasks: List["src.models.task.Task"] = Relationship(back_populates="owner")

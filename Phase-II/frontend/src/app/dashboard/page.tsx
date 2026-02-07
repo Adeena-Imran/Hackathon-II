@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AuthClient } from "@/services/auth_client";
 import { TaskClient } from "@/services/task_client";
+import FloatingChatbot from "@/components/FloatingChatbot";
 
 interface Task {
   id: number;
@@ -522,6 +523,8 @@ export default function DashboardPage() {
           </div>
         )}
       </main>
+
+      <FloatingChatbot />
 
       <style jsx global>{`
         @media (max-width: 767px) {
